@@ -40,5 +40,5 @@ inline Stokes toStokes(const detail::LocalElectricField_t<TComplex> field) {
 template <template <typename...> typename TVariant = std::variant>
 ACC
 inline bool doesVariantHoldInt(const TVariant<int, float> var) {
-    return detail::adapt<TVariant>::template visit([]<typename T>(T&&) { return std::is_same_v<T, int>; }, var);
+    return detail::adapt<TVariant>::visit([]<typename T>(T&&) { return std::is_same_v<T, int>; }, var);
 }
